@@ -1,0 +1,6 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/gemma'
+
+Gemma::Menu.new(Gemma::Console.new).run

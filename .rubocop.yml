@@ -1,0 +1,20 @@
+plugins:
+  - rubocop-rspec
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 4.0
+  SuggestExtensions: false
+  Exclude:
+    - 'vendor/**/*'
+
+# Specs here describe whole scenarios (a full round, a whole menu session), so
+# one example often checks several results.
+RSpec/MultipleExpectations:
+  Enabled: false
+
+RSpec/ExampleLength:
+  Max: 12
+
+RSpec/MultipleMemoizedHelpers:
+  Max: 7
