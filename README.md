@@ -62,7 +62,7 @@ lib/gemma.rb                         loads the code and lists the games (GAMES)
 lib/gemma/console.rb                 reads answers and prints messages; holds the random number generator
 lib/gemma/game.rb                    base class for every game
 lib/gemma/menu.rb                    the main menu
-lib/gemma/games/higher_or_lower.rb  Higher or Lower
+lib/gemma/games/higher_or_lower.rb   Higher or Lower
 lib/gemma/games/tic_tac_toe.rb      Tic-Tac-Toe
 spec/                                RSpec specs, one file per game and for the menu
 ```
