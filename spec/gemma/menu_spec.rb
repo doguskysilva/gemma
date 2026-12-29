@@ -13,11 +13,11 @@ RSpec.describe Gemma::Menu do
   let(:recording_game) do
     Class.new(Gemma::Game) do
       def self.title
-        'Jogo falso'
+        'Fake game'
       end
 
       def play
-        say 'jogando'
+        say 'playing'
       end
     end
   end
@@ -26,61 +26,61 @@ RSpec.describe Gemma::Menu do
     answers.replace(['0'])
     run_menu
 
-    expect(output.string).to include('1 - Jogo falso', '0 - Sair')
+    expect(output.string).to include('1 - Fake game', '0 - Quit')
   end
 
   it 'starts the chosen game and returns to the menu when it ends' do
     answers.replace(%w[1 1 0])
     run_menu
 
-    expect(output.string.scan('jogando').size).to eq(2)
-    expect(output.string).to include('Até logo!')
+    expect(output.string.scan('playing').size).to eq(2)
+    expect(output.string).to include('See you later!')
   end
 
   it 'quits when 0 is chosen without starting any game' do
     answers.replace(['0'])
     run_menu
 
-    expect(output.string).not_to include('jogando')
+    expect(output.string).not_to include('playing')
   end
 
   it 're-prompts on invalid input' do
     answers.replace(%w[abc 9 0])
     run_menu
 
-    expect(output.string).to include('Digite um número entre 0 e 1.')
-    expect(output.string).to include('Até logo!')
+    expect(output.string).to include('Enter a number between 0 and 1.')
+    expect(output.string).to include('See you later!')
   end
 
   it 'exits cleanly at end of input (Ctrl-D)' do
     answers.replace([])
     expect { run_menu }.not_to raise_error
-    expect(output.string).to end_with("Até logo!\n")
+    expect(output.string).to end_with("See you later!\n")
   end
 
   it 'exits cleanly on Ctrl-C while a game is running' do
     interrupted_game = Class.new(Gemma::Game) do
-      def self.title = 'Interrompido'
+      def self.title = 'Interrupted'
       def play = raise(Interrupt)
     end
     menu = described_class.new(console, games: [interrupted_game])
     answers.replace(['1'])
 
     expect { menu.run }.not_to raise_error
-    expect(output.string).to end_with("Até logo!\n")
+    expect(output.string).to end_with("See you later!\n")
   end
 
   it 'offers the real games in the registry' do
     answers.replace(['0'])
     described_class.new(console).run
 
-    expect(output.string).to include('1 - Maior ou Menor', '2 - Jogo da Velha')
+    expect(output.string).to include('1 - Higher or Lower', '2 - Tic-Tac-Toe')
   end
 
   it 'starts tic-tac-toe when it is chosen from the real registry' do
     answers.replace(%w[2])
     described_class.new(console).run
 
-    expect(output.string).to include('Vez do jogador X')
+    expect(output.string).to include('Turn of player X')
   end
 end

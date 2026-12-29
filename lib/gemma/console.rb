@@ -36,18 +36,18 @@ module Gemma
           number = answer.to_i
           return number if range.nil? || range.cover?(number)
         end
-        say(range ? "Digite um número entre #{range.min} e #{range.max}." : 'Digite um número inteiro.')
+        say(range ? "Enter a number between #{range.min} and #{range.max}." : 'Enter a whole number.')
       end
     end
 
-    # Asks again until the answer is S or N. Returns true for S.
+    # Asks again until the answer is Y or N (in any case). Returns true for Y.
     def ask_yes_no(question)
       loop do
         case ask(question).upcase
-        when 'S' then return true
+        when 'Y' then return true
         when 'N' then return false
         end
-        say 'Responda S ou N.'
+        say 'Answer Y or N.'
       end
     end
   end

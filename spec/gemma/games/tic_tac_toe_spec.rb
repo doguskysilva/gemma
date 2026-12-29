@@ -41,15 +41,15 @@ RSpec.describe Gemma::Games::TicTacToe do
     # X: (0,0) (0,1) (0,2); O: (1,0) (1,1)
     output = play_with(described_class, '0', '0', '1', '0', '0', '1', '1', '1', '0', '2')
 
-    expect(output).to include('Jogador X venceu!')
-    expect(output).not_to include('Empate')
+    expect(output).to include('Player X wins!')
+    expect(output).not_to include('Draw')
   end
 
   it 'lets O win on the right column' do
     # X: (0,0) (0,1) (1,0); O: (0,2) (1,2) (2,2)
     output = play_with(described_class, '0', '0', '0', '2', '0', '1', '1', '2', '1', '0', '2', '2')
 
-    expect(output).to include('Jogador O venceu!')
+    expect(output).to include('Player O wins!')
   end
 
   it 'ends in a draw when the board fills with no line' do
@@ -57,8 +57,8 @@ RSpec.describe Gemma::Games::TicTacToe do
     moves = %w[0 0 0 1 0 2 1 1 1 0 1 2 2 1 2 0 2 2]
     output = play_with(described_class, *moves)
 
-    expect(output).to include('Empate! Ninguém venceu.')
-    expect(output).not_to include('venceu!')
+    expect(output).to include('Draw! Nobody won.')
+    expect(output).not_to include('wins!')
   end
 
   it 'asks for a row and column that are both between 0 and 2' do
@@ -67,30 +67,30 @@ RSpec.describe Gemma::Games::TicTacToe do
     # X: (0,1), O: (2,2), X: (0,2) completes the top row
     output = play_with(described_class, '3', '0', '-1', '0', 'x', '1', '1', '1', '0', '1', '2', '2', '0', '2')
 
-    expect(output.scan('Digite um número entre 0 e 2.').size).to eq(3)
-    expect(output).to include('Jogador X venceu!')
+    expect(output.scan('Enter a number between 0 and 2.').size).to eq(3)
+    expect(output).to include('Player X wins!')
   end
 
   it 'asks again when a row or column is not a whole number' do
     # X: (0,0) after a bad row; O: (1,1); X: (0,1); O: (2,2); X: (0,2) wins
     output = play_with(described_class, '1.5', '0', '0', '1', '1', '0', '1', '2', '2', '0', '2')
 
-    expect(output).to include('Digite um número entre 0 e 2.')
-    expect(output).to include('Jogador X venceu!')
+    expect(output).to include('Enter a number between 0 and 2.')
+    expect(output).to include('Player X wins!')
   end
 
   it 'asks again when the cell is already taken' do
     # X: (0,0); O tries (0,0) again, then picks (0,1); X: (1,1); O: (1,0); X: (2,2) wins the diagonal
     output = play_with(described_class, '0', '0', '0', '0', '0', '1', '1', '1', '1', '0', '2', '2')
 
-    expect(output).to include('Essa casa já está ocupada. Escolha uma casa vazia.')
-    expect(output).to include('Jogador X venceu!')
+    expect(output).to include('That cell is already taken. Choose an empty cell.')
+    expect(output).to include('Player X wins!')
   end
 
   it 'shows the board and says whose turn it is, starting with X' do
     output = play_with(described_class, '0', '0', '1', '1', '0', '1', '1', '0', '0', '2')
 
-    expect(output).to include('Vez do jogador X', 'Vez do jogador O')
+    expect(output).to include('Turn of player X', 'Turn of player O')
     expect(output).to include('    0   1   2')
     expect(output).to include('0   X |   |   ')
   end
@@ -100,6 +100,6 @@ RSpec.describe Gemma::Games::TicTacToe do
   end
 
   it 'has a title for the menu' do
-    expect(described_class.title).to eq('Jogo da Velha')
+    expect(described_class.title).to eq('Tic-Tac-Toe')
   end
 end
