@@ -29,7 +29,7 @@ bundle install
 
 ## The games
 
-### Maior ou Menor
+### Higher or Lower
 
 Guess a secret number in at most three tries.
 
@@ -38,7 +38,7 @@ Guess a secret number in at most three tries.
 - You start with 1000 points. Each wrong guess takes away half the distance between your guess and the secret number.
 - When the round ends you see your points. You can then play again with the same name and difficulty, or go back to the menu.
 
-### Jogo da Velha
+### Tic-Tac-Toe
 
 Tic-tac-toe for two players on the same keyboard.
 
@@ -50,21 +50,21 @@ Tic-tac-toe for two players on the same keyboard.
 
 ## Input
 
-Invalid answers are rejected with a message and the question is asked again. This applies to menu choices, difficulty levels, guesses, board positions and the play-again answer (S or N).
+Invalid answers are rejected with a message and the question is asked again. This applies to menu choices, difficulty levels, guesses, board positions and the play-again answer (Y or N, in any case).
 
 Pressing Ctrl-D (end of input) or Ctrl-C at any point ends the program cleanly.
 
 ## Layout
 
 ```
-bin/gemma                       executable that starts the menu
-lib/gemma.rb                    loads the code and lists the games (GAMES)
-lib/gemma/console.rb            reads answers and prints messages; holds the random number generator
-lib/gemma/game.rb               base class for every game
-lib/gemma/menu.rb               the main menu
-lib/gemma/games/maior_menor.rb  Maior ou Menor
-lib/gemma/games/tic_tac_toe.rb  Jogo da Velha
-spec/                           RSpec specs, one file per game and for the menu
+bin/gemma                            executable that starts the menu
+lib/gemma.rb                         loads the code and lists the games (GAMES)
+lib/gemma/console.rb                 reads answers and prints messages; holds the random number generator
+lib/gemma/game.rb                    base class for every game
+lib/gemma/menu.rb                    the main menu
+lib/gemma/games/higher_or_lower.rb  Higher or Lower
+lib/gemma/games/tic_tac_toe.rb      Tic-Tac-Toe
+spec/                                RSpec specs, one file per game and for the menu
 ```
 
 The console takes its input stream, output stream and random number generator as arguments. The specs use this to script whole sessions with `StringIO` and a fixed random source.

@@ -12,7 +12,7 @@ module Gemma
     end
 
     def run
-      @console.say 'Bem-vindo ao Gemma!'
+      @console.say 'Welcome to Gemma!'
       play_until_quit
       goodbye
     rescue Console::EndOfInput, Interrupt
@@ -26,7 +26,7 @@ module Gemma
     def play_until_quit
       loop do
         show_options
-        choice = @console.ask_integer('Escolha uma opção: ', QUIT..@games.size)
+        choice = @console.ask_integer('Choose an option: ', QUIT..@games.size)
         break if choice == QUIT
 
         @games[choice - 1].new(@console).play
@@ -35,15 +35,15 @@ module Gemma
 
     def show_options
       @console.say
-      @console.say 'Jogos disponíveis:'
+      @console.say 'Available games:'
       @games.each_with_index do |game, index|
         @console.say "  #{index + 1} - #{game.title}"
       end
-      @console.say "  #{QUIT} - Sair"
+      @console.say "  #{QUIT} - Quit"
     end
 
     def goodbye
-      @console.say 'Até logo!'
+      @console.say 'See you later!'
     end
   end
 end

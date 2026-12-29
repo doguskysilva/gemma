@@ -2,44 +2,44 @@
 
 module Gemma
   module Games
-    # "Maior ou Menor": guess the secret number in at most three tries. The
+    # "Higher or Lower": guess the secret number in at most three tries. The
     # player starts with 1000 points and loses half the distance between each
     # wrong guess and the secret number.
-    class MaiorMenor < Game
+    class HigherOrLower < Game
       MAX_ATTEMPTS = 3
       STARTING_POINTS = 1000
       # Largest possible secret number for each difficulty (1 = easy, 5 = hard).
       MAXIMUM_BY_DIFFICULTY = { 1 => 30, 2 => 60, 3 => 100, 4 => 150, 5 => 200 }.freeze
 
       def self.title
-        'Maior ou Menor'
+        'Higher or Lower'
       end
 
       def play
         welcome
-        difficulty = ask_integer('Qual o nível de dificuldade que deseja (1 fácil, 5 difícil): ', 1..5)
+        difficulty = ask_integer('Choose a difficulty level (1 easy, 5 hard): ', 1..5)
         loop do
           play_round(difficulty)
-          break unless ask_yes_no('Deseja jogar novamente? (S/N) ')
+          break unless ask_yes_no('Play again? (Y/N) ')
         end
       end
 
       private
 
       def welcome
-        say 'Bem-vindo ao jogo de adivinhação'
-        name = ask('Qual é o seu nome? ')
-        say "\nVamos iniciar o jogo, #{name}"
+        say 'Welcome to the guessing game'
+        name = ask('What is your name? ')
+        say "\nLet's start the game, #{name}"
       end
 
       def play_round(difficulty)
         maximum = MAXIMUM_BY_DIFFICULTY.fetch(difficulty)
         secret = random.rand(maximum) + 1
-        say "\nEscolhendo um número secreto entre 1 e #{maximum}..."
-        say 'Número escolhido... tente adivinhar: qual é o nosso número?'
+        say "\nChoosing a secret number between 1 and #{maximum}..."
+        say 'Number chosen... try to guess it: what is our number?'
 
         points = play_attempts(secret)
-        say "\nVocê ficou com #{points} pontos.\n"
+        say "\nYou have #{points} points.\n"
       end
 
       # Returns the points left when the round ends, by a right guess or by
@@ -56,17 +56,17 @@ module Gemma
 
       def say_hint(guess, secret)
         if guess == secret
-          say 'Acertou!'
+          say 'Correct!'
         else
-          say(secret > guess ? 'O número secreto é maior' : 'O número secreto é menor')
+          say(secret > guess ? 'The secret number is higher' : 'The secret number is lower')
         end
       end
 
       def ask_guess(attempt, guesses)
-        say "\nTentativa Nº #{attempt} de #{MAX_ATTEMPTS}"
-        say "Chutes até o momento: #{guesses.empty? ? 'nenhum' : guesses.join(', ')}"
-        guess = ask_integer('Entre com o número: ')
-        say "Será que você acertou? Você chutou #{guess}"
+        say "\nAttempt #{attempt} of #{MAX_ATTEMPTS}"
+        say "Guesses so far: #{guesses.empty? ? 'none' : guesses.join(', ')}"
+        guess = ask_integer('Enter the number: ')
+        say "Did you get it right? You guessed #{guess}"
         guess
       end
     end

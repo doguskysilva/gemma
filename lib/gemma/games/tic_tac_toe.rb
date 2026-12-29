@@ -2,7 +2,7 @@
 
 module Gemma
   module Games
-    # "Jogo da Velha": X and O take turns marking a 3x3 board. The first player
+    # "Tic-Tac-Toe": X and O take turns marking a 3x3 board. The first player
     # to fill a whole line wins; a full board with no line is a draw.
     #
     # Positions are row and column numbers from 0 to 2.
@@ -23,7 +23,7 @@ module Gemma
       ].freeze
 
       def self.title
-        'Jogo da Velha'
+        'Tic-Tac-Toe'
       end
 
       # True when +mark+ fills one of the LINES on +board+.
@@ -32,8 +32,8 @@ module Gemma
       end
 
       def play
-        say 'Jogo da Velha. X começa.'
-        say 'Informe a linha e a coluna de 0 a 2 em cada jogada.'
+        say 'Tic-Tac-Toe. X starts.'
+        say 'Enter the row and column, from 0 to 2, for each move.'
         board = Array.new(3) { Array.new(3, EMPTY) }
         mark = play_turns(board)
         show_board(board)
@@ -47,7 +47,7 @@ module Gemma
         mark = 'X'
         loop do
           show_board(board)
-          say "Vez do jogador #{mark}"
+          say "Turn of player #{mark}"
           row, column = ask_empty_cell(board)
           board[row][column] = mark
           return mark if finished?(board, mark)
@@ -58,9 +58,9 @@ module Gemma
 
       def announce_result(board, mark)
         if self.class.winner?(board, mark)
-          say "Jogador #{mark} venceu!"
+          say "Player #{mark} wins!"
         else
-          say 'Empate! Ninguém venceu.'
+          say 'Draw! Nobody won.'
         end
       end
 
@@ -80,11 +80,11 @@ module Gemma
       # Asks for a row and column until the player picks an empty cell.
       def ask_empty_cell(board)
         loop do
-          row = ask_integer('Linha (0 a 2): ', 0..2)
-          column = ask_integer('Coluna (0 a 2): ', 0..2)
+          row = ask_integer('Row (0 to 2): ', 0..2)
+          column = ask_integer('Column (0 to 2): ', 0..2)
           return [row, column] if board[row][column] == EMPTY
 
-          say 'Essa casa já está ocupada. Escolha uma casa vazia.'
+          say 'That cell is already taken. Choose an empty cell.'
         end
       end
     end
